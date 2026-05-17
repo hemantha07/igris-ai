@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IGRIS AI Assistant - A powerful, intelligent, and loyal AI companion inspired by a dark elite shadow knight.">
+    <title>IGRIS AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- GridScan WebGL Background Container -->
+    <div id="particles-canvas"></div>
+
+    <!-- Ambient Glow Effects -->
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+    <div class="ambient-glow ambient-glow-3"></div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <div class="logo-icon" style="background: none;">
+                        <img src="/static/images/igris_avatar.png?v=5" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 2px solid var(--energy-cyan); box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);" />
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-name">IGRIS</span>
+                        <span class="logo-subtitle">Shadow Knight AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <button class="new-chat-btn" id="newChatBtn" onclick="clearConversation()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>New Conversation</span>
+                </button>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section-title">Capabilities</h3>
+                    <div class="capability-list">
+                        <div class="capability-item" onclick="sendQuickMessage('Help me solve a complex problem step-by-step')" style="cursor: pointer;">
+                            <div class="capability-icon">🧠</div>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="capability-item" onclick="sendQuickMessage('Give me creative project ideas for learning')" style="cursor: pointer;">
+                            <div class="capability-icon">💡</div>
+                            <span>Creative Ideas</span>
+                        </div>
+                        <div class="capability-item" onclick="sendQuickMessage('Help me plan my day and goals strategically')" style="cursor: pointer;">
+                            <div class="capability-icon">📊</div>
+                            <span>Planning & Strategy</span>
+                        </div>
+                        <div class="capability-item" onclick="sendQuickMessage('Act as my learning mentor and teach me something new')" style="cursor: pointer;">
+                            <div class="capability-icon">🎯</div>
+                            <span>Learning Mentor</span>
+                        </div>
+                        <div class="capability-item" onclick="sendQuickMessage('Help me write or debug some code')" style="cursor: pointer;">
+                            <div class="capability-icon">⚡</div>
+                            <span>Code & Tech</span>
+                        </div>
+                        <div class="capability-item" onclick="sendQuickMessage('Give me some life advice for self-improvement')" style="cursor: pointer;">
+                            <div class="capability-icon">🛡️</div>
+                            <span>Life Advisor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>IGRIS Online</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar-small">👑</div>
+                    <span>{{ user_name }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+                <div class="top-bar-center">
+                    <div class="assistant-status">
+                        <div class="pulse-ring"></div>
+                        <span class="assistant-name-top">IGRIS</span>
+                        <span class="divider-dot">•</span>
+                        <span class="model-badge">Shadow Knight AI</span>
+                    </div>
+                </div>
+                <button class="clear-btn" onclick="clearConversation()" title="Clear conversation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-container" id="chatContainer">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-avatar-container">
+                        <div class="avatar-energy-ring"></div>
+                        <div class="avatar-energy-ring ring-2"></div>
+                        <div class="avatar-energy-ring ring-3"></div>
+                        <img src="/static/images/igris_avatar.png?v=5" alt="IGRIS" class="welcome-avatar" onerror="this.style.display='none'; this.parentElement.querySelector('.avatar-fallback').style.display='flex';" />
+                        <div class="avatar-fallback" style="display:none;">
+                            <span>⚔️</span>
+                        </div>
+                    </div>
+
+                    <h1 class="welcome-title">
+                        <span class="title-glow">I G R I S</span>
+                    </h1>
+                    <p class="welcome-subtitle">Shadow Knight AI Assistant</p>
+                    <p class="welcome-desc">I'm here, <strong>{{ user_name }}</strong>. Ready to serve.</p>
+
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="sendQuickMessage('Help me plan my day effectively')">
+                            <div class="qa-icon">📋</div>
+                            <div class="qa-text">
+                                <span class="qa-title">Plan My Day</span>
+                                <span class="qa-desc">Organize tasks effectively</span>
+                            </div>
+                        </button>
+                        <button class="quick-action-btn" onclick="sendQuickMessage('Explain a complex topic to me in simple terms')">
+                            <div class="qa-icon">🧠</div>
+                            <div class="qa-text">
+                                <span class="qa-title">Explain Something</span>
+                                <span class="qa-desc">Break down complex topics</span>
+                            </div>
+                        </button>
+                        <button class="quick-action-btn" onclick="sendQuickMessage('Give me creative project ideas for learning')">
+                            <div class="qa-icon">💡</div>
+                            <div class="qa-text">
+                                <span class="qa-title">Creative Ideas</span>
+                                <span class="qa-desc">Brainstorm with me</span>
+                            </div>
+                        </button>
+                        <button class="quick-action-btn" onclick="sendQuickMessage('Help me write and debug some code')">
+                            <div class="qa-icon">⚡</div>
+                            <div class="qa-text">
+                                <span class="qa-title">Code Help</span>
+                                <span class="qa-desc">Write & debug together</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages will be appended here -->
+                <div class="messages-wrapper" id="messagesWrapper"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-glow"></div>
+                    <textarea
+                        id="messageInput"
+                        placeholder="Speak, and I shall respond..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="stop-btn" id="stopBtn" onclick="stopSpeaking()" title="Stop IGRIS Speaking" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="6" width="12" height="12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    
+                    <div id="attachmentBadge" style="display: none; position: absolute; top: -30px; left: 10px; background: rgba(0, 229, 255, 0.1); border: 1px solid var(--energy-cyan); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; color: var(--text-primary); align-items: center; gap: 8px;">
+                        <span id="attachmentName">Filename.png</span>
+                        <button onclick="removeAttachment()" style="background:none; border:none; color:var(--plume-red); cursor:pointer;">✖</button>
+                    </div>
+                    
+                    <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()" title="Attach File or Image">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.4354 2.58198C20.6698 1.81635 19.4294 1.81634 18.6637 2.58197L5.59012 15.6556C4.16703 17.0787 4.16703 19.3861 5.59012 20.8092C7.01322 22.2323 9.32062 22.2323 10.7437 20.8092L21.4363 10.1166" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)" />
+                    <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="Speak to IGRIS">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C10.3431 2 9 3.34315 9 5V11C9 12.6569 10.3431 14 12 14C13.6569 14 15 12.6569 15 11V5C15 3.34315 13.6569 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19 10V11C19 14.866 15.866 18 12 18M5 10V11C5 14.866 8.13401 18 12 18M12 18V22M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">IGRIS is powered by advanced AI • Responses may vary</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Document Parsing Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+
+    <!-- Three.js for GridScan WebGL background -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: igris-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: USER_NAME
+        value: "Hemanth (KING)"
+      - key: ASSISTANT_NAME
+        value: "IGRIS"
+      - key: SECRET_KEY
+        generateValue: true

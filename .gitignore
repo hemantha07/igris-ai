@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+conversation_history.json
+*.pyc
+venv/
+.venv/
